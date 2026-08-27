@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pr-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 5</title>
+</head>
+<body>
+    <script>
+        class Carro {
+    constructor(marca, modelo, ano, preco) {
+        this.marca = marca;
+        this.modelo = modelo;
+        this.ano = ano;
+        this.preco = preco;
+    }
+}
+
+let frota = [
+    new Carro("Toyota", "Corolla", 2020, 95000),
+    new Carro("Honda", "Civic", 2022, 120000),
+    new Carro("Volkswagen", "Golf", 2019, 85000),
+    new Carro("Chevrolet", "Onix", 2023, 80000),
+    new Carro("Ford", "Ka", 2018, 55000)
+];
+
+function filtrarCarrosPorAno(frota, anoMinimo) {
+    return frota.filter(carro => carro.ano >= anoMinimo);
+}
+
+function calcularValorTotalFrota(frota) {
+    let total = 0;
+
+    for (let carro of frota) {
+        total += carro.preco;
+    }
+
+    return total;
+}
+
+
+let carrosRecentes = filtrarCarrosPorAno(frota, 2020);
+
+console.log("Carros fabricados a partir de 2020:");
+console.log(carrosRecentes);
+
+console.log(
+    `Valor total da frota: R$ ${calcularValorTotalFrota(frota).toFixed(2)}`
+);
+    </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pr-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 4</title>
+</head>
+<body>
+    <script>
+        class Pedido {
+    constructor(numeroPedido) {
+        this.numeroPedido = numeroPedido;
+        this.itens = [];
+    }
+
+    adicionarItem(nome, preco) {
+        this.itens.push({
+            nome: nome,
+            preco: preco
+        });
+    }
+
+    calcularTotal() {
+        let total = 0;
+
+        for (let item of this.itens) {
+            total += item.preco;
+        }
+
+        console.log(`Total: R$ ${total.toFixed(2)}`);
+
+        return total;
+    }
+
+    resumoPedido() {
+        console.log(`Pedido nº ${this.numeroPedido}`);
+        console.log("Itens:");
+
+        for (let item of this.itens) {
+            console.log(`${item.nome} - R$ ${item.preco.toFixed(2)}`);
+        }
+
+        this.calcularTotal();
+    }
+}
+
+
+let pedido = new Pedido(101);
+
+pedido.adicionarItem("X-Burger", 15);
+pedido.adicionarItem("Batata frita", 10);
+pedido.adicionarItem("Refrigerante", 6);
+
+pedido.resumoPedido();
+    </script>
+</body>
+</html>

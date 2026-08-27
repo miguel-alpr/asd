@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pr-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 2</title>
+</head>
+<body>
+    <script>
+        class Termostato {
+    constructor(temperatura = 20) {
+        this.temperatura = temperatura;
+    }
+
+    aumentarTemp() {
+        if (this.temperatura >= 35) {
+            console.log("Aviso: temperatura máxima atingida!");
+            this.temperatura = 35;
+        } else {
+            this.temperatura++;
+        }
+    }
+
+    diminuirTemp() {
+        if (this.temperatura <= 10) {
+            console.log("Aviso: temperatura mínima atingida!");
+            this.temperatura = 10;
+        } else {
+            this.temperatura--;
+        }
+    }
+
+    status() {
+        console.log(`Temperatura atual: ${this.temperatura}°C`);
+    }
+}
+
+// Exemplo de uso
+let termostato = new Termostato(20);
+
+termostato.aumentarTemp();
+termostato.aumentarTemp();
+termostato.status();
+    </script>
+</body>
+</html>

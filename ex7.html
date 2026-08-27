@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pr-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 7</title>
+</head>
+<body>
+    <script>
+        class Produto {
+    constructor(id, nome, preco, estoque) {
+        this.id = id;
+        this.nome = nome;
+        this.preco = preco;
+        this.estoque = estoque;
+    }
+}
+
+class Carrinho {
+    constructor() {
+        this.itens = [];
+    }
+
+    adicionarProduto(produto, quantidade) {
+        if (quantidade <= produto.estoque) {
+            produto.estoque -= quantidade;
+
+            this.itens.push({
+                produto: produto,
+                quantidade: quantidade
+            });
+
+            console.log(
+                `${quantidade} unidade(s) de "${produto.nome}" adicionada(s) ao carrinho.`
+            );
+        } else {
+            console.log(
+                `Erro: estoque insuficiente. Quantidade disponível: ${produto.estoque}`
+            );
+        }
+    }
+}
+
+
+let produto1 = new Produto(1, "Tênis", 150, 5);
+let produto2 = new Produto(2, "Camiseta", 50, 10);
+
+let carrinho = new Carrinho();
+
+carrinho.adicionarProduto(produto1, 2);
+carrinho.adicionarProduto(produto2, 3);
+
+// Tentando comprar mais do que existe no estoque
+carrinho.adicionarProduto(produto1, 5);
+
+console.log(carrinho.itens);
+    </script>
+</body>
+</html>

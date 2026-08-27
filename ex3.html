@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pr-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 3</title>
+</head>
+<body>
+    <script>
+        class Aluno {
+    constructor(nome) {
+        this.nome = nome;
+        this.notas = [];
+    }
+
+    adicionarNota(nota) {
+        this.notas.push(nota);
+    }
+
+    calcularMedia() {
+        let soma = 0;
+
+        for (let nota of this.notas) {
+            soma += nota;
+        }
+
+        return soma / this.notas.length;
+    }
+
+    verificarAprovacao() {
+        let media = this.calcularMedia();
+
+        console.log(`Aluno: ${this.nome}`);
+        console.log(`Média: ${media.toFixed(2)}`);
+
+        if (media >= 7) {
+            console.log("Aprovado");
+        } else if (media >= 5) {
+            console.log("Em Recuperação");
+        } else {
+            console.log("Reprovado");
+        }
+    }
+}
+
+
+let aluno = new Aluno("Gabrielle");
+
+aluno.adicionarNota(8);
+aluno.adicionarNota(7);
+aluno.adicionarNota(9);
+
+aluno.verificarAprovacao();
+    </script>
+</body>
+</html>

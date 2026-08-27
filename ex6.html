@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pr-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 6</title>
+</head>
+<body>
+    <script>
+        class Livro {
+    constructor(titulo, autor) {
+        this.titulo = titulo;
+        this.autor = autor;
+        this.disponivel = true;
+    }
+
+    emprestar() {
+        if (this.disponivel) {
+            this.disponivel = false;
+            console.log(`O livro "${this.titulo}" foi emprestado.`);
+        } else {
+            console.log(`Aviso: o livro "${this.titulo}" já está emprestado.`);
+        }
+    }
+
+    devolver() {
+        this.disponivel = true;
+        console.log(`O livro "${this.titulo}" foi devolvido.`);
+    }
+}
+
+class Biblioteca {
+    constructor() {
+        this.acervo = [];
+    }
+
+    adicionarLivro(livro) {
+        this.acervo.push(livro);
+    }
+
+    listarDisponiveis() {
+        console.log("Livros disponíveis:");
+
+        for (let livro of this.acervo) {
+            if (livro.disponivel) {
+                console.log(`${livro.titulo} - ${livro.autor}`);
+            }
+        }
+    }
+}
+
+
+let livro1 = new Livro("Dom Casmurro", "Machado de Assis");
+let livro2 = new Livro("O Pequeno Príncipe", "Antoine de Saint-Exupéry");
+let livro3 = new Livro("Harry Potter", "J.K. Rowling");
+
+let biblioteca = new Biblioteca();
+
+biblioteca.adicionarLivro(livro1);
+biblioteca.adicionarLivro(livro2);
+biblioteca.adicionarLivro(livro3);
+
+livro1.emprestar();
+livro1.emprestar();
+
+biblioteca.listarDisponiveis();
+
+livro1.devolver();
+
+biblioteca.listarDisponiveis();
+    </script>
+</body>
+</html>

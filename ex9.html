@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pr-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 9</title>
+</head>
+<body>
+    <script>
+        class Tarefa {
+    constructor(descricao) {
+        this.descricao = descricao;
+        this.concluida = false;
+    }
+
+    concluir() {
+        this.concluida = true;
+        console.log(`Tarefa concluída: ${this.descricao}`);
+    }
+
+    reabrir() {
+        this.concluida = false;
+        console.log(`Tarefa reaberta: ${this.descricao}`);
+    }
+}
+
+class GerenciadorDeTarefas {
+    constructor() {
+        this.tarefas = [];
+    }
+
+    adicionarTarefa(descricao) {
+        let tarefa = new Tarefa(descricao);
+        this.tarefas.push(tarefa);
+    }
+
+    listarPendentes() {
+        console.log("Tarefas pendentes:");
+
+        for (let tarefa of this.tarefas) {
+            if (!tarefa.concluida) {
+                console.log(`- ${tarefa.descricao}`);
+            }
+        }
+    }
+
+    obterEstatisticas() {
+        let total = this.tarefas.length;
+        let concluidas = 0;
+
+        for (let tarefa of this.tarefas) {
+            if (tarefa.concluida) {
+                concluidas++;
+            }
+        }
+
+        let porcentagem = total === 0 ? 0 : (concluidas / total) * 100;
+
+        console.log(`Total de tarefas: ${total}`);
+        console.log(`Tarefas concluídas: ${concluidas}`);
+        console.log(`${porcentagem.toFixed(0)}% das tarefas concluídas`);
+    }
+}
+
+
+let gerenciador = new GerenciadorDeTarefas();
+
+gerenciador.adicionarTarefa("Fazer a atividade de JavaScript");
+gerenciador.adicionarTarefa("Estudar para a prova");
+gerenciador.adicionarTarefa("Fazer o trabalho da escola");
+gerenciador.adicionarTarefa("Entregar a atividade");
+
+gerenciador.tarefas[0].concluir();
+gerenciador.tarefas[1].concluir();
+
+gerenciador.listarPendentes();
+gerenciador.obterEstatisticas();
+    </script>
+</body>
+</html>

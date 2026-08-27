@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pr-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio 8</title>
+</head>
+<body>
+    <script>
+        class Personagem {
+    constructor(nome, vida = 100, ataque = 15) {
+        this.nome = nome;
+        this.vida = vida;
+        this.ataque = ataque;
+    }
+
+    atacar(alvo) {
+        if (this.vida <= 0) {
+            console.log(`${this.nome} não pode atacar porque foi derrotado!`);
+            return;
+        }
+
+        alvo.vida -= this.ataque;
+
+        if (alvo.vida <= 0) {
+            alvo.vida = 0;
+            console.log(`${alvo.nome} foi derrotado!`);
+        } else {
+            console.log(
+                `${this.nome} atacou ${alvo.nome} e causou ${this.ataque} de dano.`
+            );
+            console.log(`${alvo.nome} está com ${alvo.vida} de vida.`);
+        }
+    }
+}
+
+
+let guerreiro = new Personagem("Guerreiro", 100, 20);
+let inimigo = new Personagem("Inimigo", 50, 10);
+
+guerreiro.atacar(inimigo);
+guerreiro.atacar(inimigo);
+guerreiro.atacar(inimigo);
+    </script>
+</body>
+</html>
